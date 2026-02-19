@@ -1,0 +1,262 @@
+/* ----------------- GLOBAL STYLES ----------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: 
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("slide1.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    /* use flex only for login centering */
+    display: block;
+}
+
+.login-wrapper {
+    /* make it full viewport height to center properly */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+
+/* ----------------- HEADER ----------------- */
+.site-header {
+    background-color: #ff6347;
+    color: white;
+    padding: 15px 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-title {
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: #ffe5d1;
+}
+
+/* ----------------- LOGIN AREA ----------------- */
+.login-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.login-box {
+    width: 350px;
+    max-width: 90%;
+    min-height: 500px;
+    padding: 50px 35px;
+    background:transparent;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: baseline;
+    justify-items: center;
+    
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+
+/* ----------------- INPUT FIELDS ----------------- */
+.input-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px 40px 12px 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #fff;
+    outline: none;
+    color: #fff;
+    font-size: 16px;
+}
+
+.input-box label {
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    pointer-events: none;
+    transition: 0.3s ease;
+    color: #ccc;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+    top: -10px;
+    left: 5px;
+    font-size: 12px;
+    color: #ff6347;
+}
+
+.input-box .icon {
+    position: absolute;
+    right: 10px;
+    top: 12px;
+    font-size: 18px;
+}
+
+/* ----------------- REMEMBER & FORGOT ----------------- */
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.remember-forgot a {
+    color: #ff6347;
+    text-decoration: none;
+}
+
+.remember-forgot a:hover {
+    text-decoration: underline;
+}
+
+/* ----------------- BUTTON ----------------- */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background: #ff6347;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ----------------- REGISTER LINK ----------------- */
+.register-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #ff6347;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* ----------------- FOOTER ----------------- */
+.site-footer {
+    background-color: #333;
+    color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.site-footer a {
+    color: #ff6347;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ----------------- RESPONSIVE STYLES ----------------- */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .navigation a {
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    .login-box {
+        padding: 40px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-box {
+        padding: 30px 15px;
+    }
+
+    .login-box h2 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+
+    .remember-forgot {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

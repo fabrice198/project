@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Restaurant Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container header-container">
+    <div class="logo">
+      <img src="logo.png" alt="Smart Restaurant Logo">
+      <h1>SMART RESTAURANT</h1>
+    </div>
+    <nav class="navigation">
+      <span class="nav-title">Explore:</span>
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+    </nav>
+  </div>
+</header>
+
+<!-- MENU SECTION -->
+<section class="menu-section">
+  <div class="container">
+    <h2>Our Menu</h2>
+
+    <!-- Category Buttons -->
+    <div class="category-buttons">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="starter">Starters</button>
+      <button class="filter-btn" data-category="main">Main Course</button>
+      <button class="filter-btn" data-category="dessert">Desserts</button>
+    </div>
+
+    <!-- Starters -->
+    <h3 class="category-title">Starters</h3>
+    <div class="menu-grid starter-grid">
+      <div class="menu-item starter">
+        <img src="slide2.png" alt="Fresh Salad">
+        <h3>Fresh Salad</h3>
+        <p class="price">4,000 RWF</p>
+      </div>
+      <div class="menu-item starter">
+        <img src="slide3.png" alt="Tomato Soup">
+        <h3>Tomato Soup</h3>
+        <p class="price">3,000 RWF</p>
+      </div>
+      <div class="menu-item starter">
+        <img src="slide4.png" alt="Bruschetta">
+        <h3>Bruschetta</h3>
+        <p class="price">3,500 RWF</p>
+      </div>
+    </div>
+
+    <!-- Main Course -->
+    <h3 class="category-title">Main Course</h3>
+    <div class="menu-grid main-grid">
+      <div class="menu-item main">
+        <img src="slide5.png" alt="Pizza Margherita">
+        <h3>Pizza Margherita</h3>
+        <p class="price">5,000 RWF</p>
+      </div>
+      <div class="menu-item main">
+        <img src="slide6.png" alt="Grilled Chicken">
+        <h3>Grilled Chicken</h3>
+        <p class="price">6,500 RWF</p>
+      </div>
+      <div class="menu-item main">
+        <img src="slide7.png" alt="Burger">
+        <h3>Burger</h3>
+        <p class="price">3,500 RWF</p>
+      </div>
+      <div class="menu-item main">
+        <img src="slide8.png" alt="Steak">
+        <h3>Steak</h3>
+        <p class="price">8,500 RWF</p>
+      </div>
+      <div class="menu-item main">
+        <img src="slide8.png" alt="Seafood Platter">
+        <h3>Seafood Platter</h3>
+        <p class="price">10,000 RWF</p>
+      </div>
+      <div class="menu-item main">
+        <img src="slide9.png" alt="Lasagna">
+        <h3>Lasagna</h3>
+        <p class="price">7,000 RWF</p>
+      </div>
+    </div>
+
+    <!-- Desserts -->
+    <h3 class="category-title">Desserts</h3>
+    <div class="menu-grid dessert-grid">
+      <div class="menu-item dessert">
+        <img src="slide10.png" alt="Dessert">
+        <h3>Dessert</h3>
+        <p class="price">2,500 RWF</p>
+      </div>
+      <div class="menu-item dessert">
+        <img src="slide11.png" alt="Ice Cream">
+        <h3>Ice Cream</h3>
+        <p class="price">2,000 RWF</p>
+      </div>
+      <div class="menu-item dessert">
+        <img src="slide12.png" alt="Chocolate Cake">
+        <h3>Chocolate Cake</h3>
+        <p class="price">3,000 RWF</p>
+      </div>
+    </div>
+
+    <button class="btn-print" onclick="window.print()">Print Menu</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 Smart Restaurant | Published by "zeno_250" | Contact: 0798831888 / 0723529956</p>
+  </div>
+</footer>
+<script>// Select all filter buttons and all menu items
+const filterBtns = document.querySelectorAll('.filter-btn');
+const menuItems = document.querySelectorAll('.menu-item');
+
+// Add click event to each button
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Remove 'active' class from all buttons
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const category = btn.getAttribute('data-category');
+
+    // Show/hide items based on category
+    menuItems.forEach(item => {
+      if (category === 'all') {
+        item.style.display = 'block';
+      } else {
+        if (item.classList.contains(category)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
